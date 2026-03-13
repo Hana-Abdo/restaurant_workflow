@@ -1,0 +1,310 @@
+{
+  "name": "My workflow 7",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Restaurant Management System",
+        "formDescription": "Customer Order Form",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Customer Name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Phone",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Order",
+              "fieldType": "textarea",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Number of persons",
+              "fieldType": "number"
+            },
+            {
+              "fieldLabel": "Notes"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        -1856,
+        -240
+      ],
+      "id": "37c36854-956d-4d1f-b553-6a17dbca707c",
+      "name": "On form submission",
+      "webhookId": "b8eccb8a-ed27-4d8b-8337-e773aaabc15c"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1AeTgHBzhJY4O2-rUIYFFsob6TdhU1efhggXtEYhCjj8",
+          "mode": "list",
+          "cachedResultName": "restaurant",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1AeTgHBzhJY4O2-rUIYFFsob6TdhU1efhggXtEYhCjj8/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1978741641,
+          "mode": "list",
+          "cachedResultName": "restaurant",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1AeTgHBzhJY4O2-rUIYFFsob6TdhU1efhggXtEYhCjj8/edit#gid=1978741641"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Customer Name",
+              "displayName": "Customer Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Order",
+              "displayName": "Order",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Number of persons",
+              "displayName": "Number of persons",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Notes",
+              "displayName": "Notes",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "submittedAt",
+              "displayName": "submittedAt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "formMode",
+              "displayName": "formMode",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -1536,
+        -240
+      ],
+      "id": "39099a89-efde-4a89-932c-9972ba1b4a14",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "zD9P5M9IM8R7Fr9J",
+          "name": "Google Sheets account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json['Customer Name'] }}",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "=You are an intelligent restaurant assistant AI Agent.  Tasks: 1. Read the customer order. 2. Extract items and quantities. 3. Classify each item (Burger, Pizza, Drinks, Dessert, Others). 4. Write a short summary. 5. Estimate preparation time (minutes). 6. Write a confirmation message including the customer's name. 7. Suggest status for the order (e.g., Processing, Ready, Completed).  Customer Name: {{ $json['Customer Name'] }} Customer Order: {{ $json.Order }}"
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        -1264,
+        -240
+      ],
+      "id": "e75dcf77-63a3-4975-b487-7edb416ef983",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -1264,
+        96
+      ],
+      "id": "755576b3-a091-4d24-a2d4-4aaca444db97",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "beJuVUha14HX9xa7",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "5095496032",
+        "text": "=Hi {{ $('Append row in sheet').item.json['Customer Name'] }} ! \nYour order ({{ $('Append row in sheet').item.json.Order }}) is being prepared. Estimated time:{{ $('Append row in sheet').item.json.submittedAt }} . Thank you for ordering!",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -864,
+        -240
+      ],
+      "id": "55e66908-44b8-48bd-84cd-679366c59ef6",
+      "name": "Send a text message",
+      "webhookId": "7d986176-d138-49d1-a925-392568f7843a",
+      "credentials": {
+        "telegramApi": {
+          "id": "uWA4hcM1UG37Yfr3",
+          "name": "Telegram account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "respondWith": "showText",
+        "responseText": "Order Confirmation Received!"
+      },
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        -656,
+        -240
+      ],
+      "id": "202e37a5-da3d-4b1f-b50e-34b2e4ab7126",
+      "name": "Form",
+      "webhookId": "1298a3e3-7b05-45de-9615-0c0341560197"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a text message": {
+      "main": [
+        [
+          {
+            "node": "Form",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "118f06c0-9bef-4160-ab82-a02504218e55",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "47679798beff18ffa2ba416686060f1d20d623dc3f88d7cbb11442fe5861dae4"
+  },
+  "id": "vHuKEVRda7g28RI6",
+  "tags": []
+}
